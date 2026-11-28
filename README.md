@@ -14,7 +14,14 @@ Enter your LeetCode username in the progress card. The page checks LeetCode's pu
 2. Paste it into `.env` in this folder: `LEETCODE_SESSION=<paste value>`
 3. Restart `python server.py`.
 
-`.env` is git-ignored and never served to the browser; the cookie is only sent to leetcode.com. Treat it like a password: anyone with it is logged in as you. It expires every few weeks; when sync says "invalid or expired", copy a fresh one. Dates for older solves use your latest submission on that problem.
+`.env` is git-ignored and never served to the browser; the cookie is only sent to leetcode.com.
+
+### On Vercel
+`api/solved.py` serves the same endpoint as a serverless function. In Vercel → Project → Settings → Environment Variables add:
+- `LEETCODE_SESSION` — your cookie (full history)
+- `LEETCODE_USERNAME` — your LeetCode username; the cookie is only used for this username, other visitors get their own public recent solves.
+
+Redeploy after changing them. Treat it like a password: anyone with it is logged in as you. It expires every few weeks; when sync says "invalid or expired", copy a fresh one. Dates for older solves use your latest submission on that problem.
 
 ## Features
 - Click a topic card to open its problem list.

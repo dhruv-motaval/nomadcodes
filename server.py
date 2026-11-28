@@ -19,11 +19,13 @@ if ENV_FILE.exists():  # minimal KEY=VALUE loader; real environment variables wi
 QUERY = "query($u:String!,$n:Int!){recentAcSubmissionList(username:$u,limit:$n){titleSlug timestamp}}"
 ALL_SOLVED = "query($f:UserProgressQuestionListInput){userProgressQuestionList(filters:$f){totalNum questions{titleSlug lastSubmittedAt}}}"
 SESSION = os.environ.get("LEETCODE_SESSION", "").strip()
+# The cookie belongs to one account: only use it for that username, so other visitors of a public deploy get their own (public) data.
+OWNER = os.environ.get("LEETCODE_USERNAME", "").strip().lower()
 
 
-def graphql(query, variables):
+def graphql(query, variables, auth=False):
     headers = {"Content-Type": "application/json", "Referer": "https://leetcode.com", "User-Agent": "Mozilla/5.0"}
-    if SESSION:
+    if auth:
         headers["Cookie"] = f"LEETCODE_SESSION={SESSION}"
     req = urllib.request.Request("https://leetcode.com/graphql", data=json.dumps({"query": query, "variables": variables}).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=15) as r:
@@ -33,7 +35,7 @@ def graphql(query, variables):
 def all_solved():
     out, skip = [], 0
     while True:
-        page = graphql(ALL_SOLVED, {"f": {"skip": skip, "limit": 100, "questionStatus": "SOLVED"}})["userProgressQuestionList"]
+        page = graphql(ALL_SOLVED, {"f": {"skip": skip, "limit": 100, "questionStatus": "SOLVED"}}, auth=True)["userProgressQuestionList"]
         if page is None:
             raise PermissionError("LEETCODE_SESSION is invalid or expired; copy a fresh cookie and restart server.py")
         # lastSubmittedAt is the latest submission, not the first accept; the page keeps the first date it saw.
@@ -43,25 +45,22 @@ def all_solved():
             return out
 
 
-class Handler(SimpleHTTPRequestHandler):
-    def do_GET(self):
-        url = urlparse(self.path)
-        if Path(url.path).name.startswith("."):  # never serve .env or other dotfiles
-            return self.send_error(404)
-        if url.path != "/api/solved":
-            return super().do_GET()
-        user = parse_qs(url.query).get("u", [""])[0]
-        if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", user):
-            return self.reply(400, {"error": "invalid username"})
-        try:
-            if SESSION:
-                return self.reply(200, all_solved())
-            self.reply(200, graphql(QUERY, {"u": user, "n": 20})["recentAcSubmissionList"] or [])
-        except PermissionError as e:
-            self.reply(401, {"error": str(e)})
-        except Exception as e:
-            self.reply(502, {"error": f"LeetCode request failed: {e}"})
+def solved_response(query_string):
+    """Shared by this server and the Vercel function (api/solved.py). Returns (status, json body)."""
+    user = parse_qs(query_string).get("u", [""])[0]
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", user):
+        return 400, {"error": "invalid username"}
+    try:
+        if SESSION and (not OWNER or user.lower() == OWNER):
+            return 200, all_solved()
+        return 200, graphql(QUERY, {"u": user, "n": 20})["recentAcSubmissionList"] or []
+    except PermissionError as e:
+        return 401, {"error": str(e)}
+    except Exception as e:
+        return 502, {"error": f"LeetCode request failed: {e}"}
 
+
+class ApiReply:
     def reply(self, code, body):
         raw = json.dumps(body).encode()
         self.send_response(code)
@@ -69,6 +68,16 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(raw)))
         self.end_headers()
         self.wfile.write(raw)
+
+
+class Handler(ApiReply, SimpleHTTPRequestHandler):
+    def do_GET(self):
+        url = urlparse(self.path)
+        if Path(url.path).name.startswith("."):  # never serve .env or other dotfiles
+            return self.send_error(404)
+        if url.path != "/api/solved":
+            return super().do_GET()
+        self.reply(*solved_response(url.query))
 
 
 if __name__ == "__main__":
