@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17171c"><title>NomadCodes — DSA Roadmap</title>
+<style>
+:root{--bg:#202021;--panel:#27272c;--panel2:#30313a;--line:#6a6a70;--text:#f5f5f6;--muted:#a5a7b4;--purple:#515989;--purple-edge:#616aa5;--green:#2fd39a;--red:#ff737d}
+*{box-sizing:border-box}html,body{min-height:100%;background:var(--bg)}body{margin:0;color:var(--text);font:14px/1.35 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{min-height:100vh}.top,.wrap>section:first-of-type>h2,.wrap>section:first-of-type>.sub,.overall,footer{display:none}
+.canvas-viewport{position:relative;width:100%;height:100vh;min-height:0;overflow:auto;background-color:var(--bg);background-image:radial-gradient(circle,rgba(189,193,211,.28) 1px,transparent 1.2px);background-size:20px 20px;background-position:-1px -1px;cursor:grab}.canvas-viewport.is-panning{cursor:grabbing;user-select:none}
+.canvas-space{position:relative;width:1100px;height:860px;margin:0 auto;transition:width .16s ease,height .16s ease}.roadmap{position:relative;width:1100px;height:860px;transform:translateX(-140px) scale(1);transform-origin:top left;transition:transform .16s ease}.roadmap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.roadmap path{fill:none;stroke:var(--line);stroke-width:2.15;stroke-linecap:round;opacity:.74}
+.side{position:fixed;z-index:4;top:22px;right:20px;width:320px;display:grid;gap:12px}.card{padding:20px 16px;border:1px solid rgba(255,255,255,.1);border-radius:13px;background:rgba(38,38,43,.98);box-shadow:0 12px 34px rgba(0,0,0,.32)}
+.list-name{width:max-content;margin:22px auto 14px;padding:7px 16px;border:1px solid #4a4b55;border-radius:8px;font-weight:700}
+.canvas-controls{display:flex;align-items:center;justify-content:center;gap:6px}
+.lc-form{display:flex;gap:6px;margin-top:14px}.lc-form input{flex:1;min-width:0;background:#212229;border:1px solid #505361;color:#fff;padding:7px 10px;border-radius:8px}.lc-form button{background:#51598a;border:1px solid #616aa5;color:#fff;border-radius:8px;padding:0 14px;font-weight:700;cursor:pointer}.lc-form button:hover{background:#606aa2}.lc-status{display:block;margin-top:8px;color:#a5a7b4;font-size:11px;text-align:center}.verified{color:#54d7a7}.canvas-controls button{display:grid;place-items:center;width:34px;height:34px;border:1px solid #3f414c;border-radius:8px;background:#292a31;color:#f4f4f6;cursor:pointer}.canvas-controls button:hover{background:#4d5689}.canvas-controls button:focus-visible{outline:2px solid #c9cdff;outline-offset:2px}.canvas-controls svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.zoom-level{min-width:39px;color:#d5d7e8;font-size:11px;font-weight:700;text-align:center}
+.progress-overview{display:flex;align-items:center;justify-content:space-between;gap:16px}.difficulty-stats{display:grid;gap:12px;min-width:138px}.difficulty-stat{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace}.difficulty-stat b{font-family:Inter,ui-sans-serif,system-ui,sans-serif}.difficulty-stat.Easy b{color:#00c98b}.difficulty-stat.Medium b{color:#eea821}.difficulty-stat.Hard b{color:#e43955}.difficulty-stat span{color:#e6e7f2}.gauge{position:relative;display:grid;place-items:center;width:124px;height:124px;flex:0 0 auto}.gauge svg{width:124px;height:124px;transform:rotate(135deg)}.gauge circle{fill:none;stroke-width:4}.gauge circle.on{stroke-width:5;stroke-linecap:round}
+.cal-head{display:flex;justify-content:space-between;align-items:center;font-size:14px}.cal-head button{background:none;border:0;color:#aaa;font-size:22px;line-height:1;cursor:pointer;padding:0 8px}.cal-head button:hover{color:#fff}
+.cal-sub{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}.cal-sub span{color:#bbb;font:12px ui-monospace,Consolas,monospace}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 0;justify-items:center;font-size:11px}.cal-grid .dow{color:#bbb;font-size:9px}.day{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#ccc}.day.miss{border:1px dashed #a8343f}.day.miss::after{content:'×';position:absolute;bottom:-3px;font-size:8px;color:#c44}.day.done{background:#1f8a5a;color:#fff;font-weight:700}.day.today{border:2px solid #6e73d6;background:#3a3d6b;color:#fff;font-weight:700}
+.streaks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.streaks div{padding:12px;border:1px solid #33343c;border-radius:8px;background:#222226}.streaks small{display:block;color:#ccc;font-size:10px;margin-bottom:8px}.cal-note{margin:16px 0 0;color:#bbb;font-size:11px;text-align:center}.gauge-copy{position:absolute;display:grid;justify-items:center;line-height:1}.gauge-copy strong{font-size:31px;letter-spacing:-1px}.gauge-copy span{margin-top:4px;color:#f5f5f6;font-size:11px}.gauge-copy small{margin-top:5px;color:#d5d5dc;font-size:10px}
+.topic{position:absolute;z-index:1;transform:translate(-50%,-50%);width:130px;min-height:40px;padding:7px 7px 9px;border:1px solid var(--purple-edge);border-radius:7px;background:#51598a;color:#fff;font:700 13px/1.25 Inter,ui-sans-serif,system-ui,sans-serif;text-align:center;box-shadow:0 2px 7px rgba(0,0,0,.28);cursor:pointer;transition:background .18s,border-color .18s,transform .18s}.topic:hover{background:#606aa2;border-color:#aeb5f5}.topic:focus-visible{outline:3px solid #c7cbff;outline-offset:3px}.topic strong{display:block;min-height:16px}.topic .count,.topic .pct{display:none}.meter{height:4px;background:#f4f4f7;border-radius:999px;overflow:hidden;margin:7px 0 0}.meter i{display:block;width:0;height:100%;background:var(--green);border-radius:inherit;transition:width .25s}.topic.active .meter i{width:36%}.topic.complete .meter i{width:100%}
+.hidden{display:none!important}.topic-panel{position:fixed;z-index:6;top:22px;right:20px;bottom:24px;width:min(540px,calc(100vw - 32px));max-height:none;overflow:auto;margin:0;padding:20px;background:rgba(38,39,46,.98);border:1px solid #515364;border-radius:13px;box-shadow:0 12px 34px rgba(0,0,0,.32)}.topic-panel h2{font-size:21px;margin:12px 0 3px}.sub{color:var(--muted);margin:0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:6px 0 14px}.back{background:#363842;border:1px solid #555967;color:#fff;border-radius:8px;padding:8px 11px;cursor:pointer}.back:hover{background:#464a59}.problem-list{display:grid;gap:9px;margin-top:16px}.problem{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;align-items:center;gap:10px;background:#2e3039;border:1px solid #424552;border-radius:10px;padding:12px}.check{width:25px;height:25px;border-radius:7px;border:1px solid #777b8c;background:transparent;color:white;cursor:pointer}.check.done{background:var(--green);border-color:var(--green);color:#10251e}.pname{font-weight:650;line-height:1.2}.meta{color:var(--muted);font-size:11px;margin-top:3px}.difficulty{display:inline-block;font-size:11px;padding:3px 7px;border-radius:20px;background:#3b3d49;color:#ddd}.difficulty.Easy{color:#54d7a7}.difficulty.Medium{color:#f4c96b}.difficulty.Hard{color:#ff8c96}.solve{background:#6069a4;border:0;color:white;text-decoration:none;border-radius:7px;padding:8px 10px;font-size:12px;font-weight:650;white-space:nowrap}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.toolbar input,.toolbar select{min-width:130px;background:#212229;border:1px solid #505361;color:white;padding:8px 10px;border-radius:8px}.empty{color:var(--muted);padding:18px;text-align:center}
+@media(max-width:1100px){.canvas-space{margin:0}}@media(max-width:700px){.roadmap{transform:scale(1)}.side{top:12px;right:12px;width:280px}.cal-card{display:none}.gauge{width:108px;height:108px}.gauge svg{width:108px;height:108px}.difficulty-stats{min-width:120px}.zoom-level{display:none}.topic-panel{top:16px;right:16px;bottom:16px;width:calc(100vw - 32px);max-height:none}.problem{grid-template-columns:28px 1fr auto}.problem .difficulty{display:none}.solve{grid-column:auto;justify-self:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">NomadCodes<span>.</span></div><div class="tag">A focused roadmap to become interview-ready.</div></div>
+<div class="stats"><div class="stat"><b id="solvedStat">0 / 100</b><small>Problems solved</small></div><div class="stat"><b id="percentStat">0%</b><small>Roadmap progress</small></div></div></header>
+<section class="canvas-viewport" id="canvasViewport" aria-label="DSA learning roadmap">
+  <h2>Your DSA roadmap</h2><p class="sub">Choose a topic to open its problem list. Solve on LeetCode, then save your progress here.</p><div class="overall"><i id="overallBar" style="width:0%"></i></div>
+  <div class="canvas-space" id="canvasSpace"><div class="roadmap" id="roadmap"></div></div>
+</section>
+<aside class="side">
+  <div class="progress-card card" aria-label="Roadmap problem progress">
+    <div class="progress-overview">
+      <div class="difficulty-stats">
+        <div class="difficulty-stat Easy"><b>Easy</b><span id="easyStat">0/0</span></div>
+        <div class="difficulty-stat Medium"><b>Medium</b><span id="mediumStat">0/0</span></div>
+        <div class="difficulty-stat Hard"><b>Hard</b><span id="hardStat">0/0</span></div>
+      </div>
+      <div class="gauge" id="progressGauge" role="img" aria-label="0 of 0 problems solved">
+        <svg aria-hidden="true" viewBox="0 0 144 144" id="gaugeSvg"></svg>
+        <div class="gauge-copy"><strong id="gaugeSolved">0</strong><span id="gaugeTotal">/0</span><small>Solved</small></div>
+      </div>
+    </div>
+    <div class="list-name">🚀 NomadCodes 100</div>
+    <div class="canvas-controls" role="group" aria-label="Canvas controls">
+      <button id="shuffle" type="button" aria-label="Open a random unsolved problem" title="Random unsolved problem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+      <button id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <span class="zoom-level" id="zoomLevel" aria-live="polite">100%</span>
+      <button id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="resetZoom" type="button" aria-label="Reset graph position and zoom" title="Reset view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0 2 5.5M20 4v7h-7"/></svg></button>
+      <button id="resetProgress" type="button" aria-label="Reset all progress" title="Reset progress"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
+    </div>
+    <form class="lc-form" id="lcForm"><input id="lcUser" placeholder="LeetCode username" aria-label="LeetCode username" autocomplete="off" spellcheck="false"><button type="submit">Sync</button></form>
+    <small class="lc-status" id="lcStatus" aria-live="polite">Add your LeetCode username to auto-check solves.</small>
+  </div>
+  <div class="card cal-card" aria-label="Daily streak calendar">
+    <div class="cal-head"><button id="calPrev" type="button" aria-label="Previous month">‹</button><b id="calMonth"></b><button id="calNext" type="button" aria-label="Next month">›</button></div>
+    <div class="cal-sub"><b id="calDay"></b><span id="calLeft"></span></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="streaks"><div><small>Current Streak</small><b>🔥 <span id="curStreak">0 days</span></b></div><div><small>Best Streak</small><b>🏆 <span id="bestStreak">0 days</span></b></div></div>
+    <p class="cal-note">ⓘ Solve one problem a day to keep your streak</p>
+  </div>
+</aside>
+<section class="topic-panel hidden" id="topicPanel"><button class="back" id="backBtn">← All topics</button><div class="section-head"><div><h2 id="topicTitle"></h2><div class="sub" id="topicSummary" style="margin:0"></div></div></div>
+<div class="toolbar"><input id="search" placeholder="Search problems…"><select id="difficulty"><option value="All">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option></select><select id="status"><option value="All">All statuses</option><option value="Todo">Not completed</option><option value="Solved">Solved</option></select></div>
+<div class="problem-list" id="problemList"></div></section>
+<footer>Progress is saved in this browser on this device using local storage. LeetCode handles submissions; NomadCodes does not automatically verify accepted solutions yet.</footer>
+</main>
+<script>
+const QUESTIONS = [{"topic": "Arrays & Hashing", "name": "Two Sum", "difficulty": "Easy", "slug": "two-sum"}, {"topic": "Arrays & Hashing", "name": "Contains Duplicate", "difficulty": "Easy", "slug": "contains-duplicate"}, {"topic": "Arrays & Hashing", "name": "Valid Anagram", "difficulty": "Easy", "slug": "valid-anagram"}, {"topic": "Arrays & Hashing", "name": "Group Anagrams", "difficulty": "Medium", "slug": "group-anagrams"}, {"topic": "Arrays & Hashing", "name": "Top K Frequent Elements", "difficulty": "Medium", "slug": "top-k-frequent-elements"}, {"topic": "Arrays & Hashing", "name": "Product of Array Except Self", "difficulty": "Medium", "slug": "product-of-array-except-self"}, {"topic": "Arrays & Hashing", "name": "Valid Sudoku", "difficulty": "Medium", "slug": "valid-sudoku"}, {"topic": "Arrays & Hashing", "name": "Encode and Decode Strings", "difficulty": "Medium", "slug": "encode-and-decode-strings"}, {"topic": "Arrays & Hashing", "name": "Longest Consecutive Sequence", "difficulty": "Medium", "slug": "longest-consecutive-sequence"}, {"topic": "Arrays & Hashing", "name": "Subarray Sum Equals K", "difficulty": "Medium", "slug": "subarray-sum-equals-k"}, {"topic": "Two Pointers", "name": "Valid Palindrome", "difficulty": "Easy", "slug": "valid-palindrome"}, {"topic": "Two Pointers", "name": "Two Sum II - Input Array Is Sorted", "difficulty": "Medium", "slug": "two-sum-ii-input-array-is-sorted"}, {"topic": "Two Pointers", "name": "3Sum", "difficulty": "Medium", "slug": "3sum"}, {"topic": "Two Pointers", "name": "Container With Most Water", "difficulty": "Medium", "slug": "container-with-most-water"}, {"topic": "Two Pointers", "name": "Trapping Rain Water", "difficulty": "Hard", "slug": "trapping-rain-water"}, {"topic": "Two Pointers", "name": "Remove Duplicates from Sorted Array", "difficulty": "Easy", "slug": "remove-duplicates-from-sorted-array"}, {"topic": "Two Pointers", "name": "Move Zeroes", "difficulty": "Easy", "slug": "move-zeroes"}, {"topic": "Two Pointers", "name": "Squares of a Sorted Array", "difficulty": "Easy", "slug": "squares-of-a-sorted-array"}, {"topic": "Sliding Window", "name": "Best Time to Buy and Sell Stock", "difficulty": "Easy", "slug": "best-time-to-buy-and-sell-stock"}, {"topic": "Sliding Window", "name": "Longest Substring Without Repeating Characters", "difficulty": "Medium", "slug": "longest-substring-without-repeating-characters"}, {"topic": "Sliding Window", "name": "Longest Repeating Character Replacement", "difficulty": "Medium", "slug": "longest-repeating-character-replacement"}, {"topic": "Sliding Window", "name": "Permutation in String", "difficulty": "Medium", "slug": "permutation-in-string"}, {"topic": "Sliding Window", "name": "Minimum Window Substring", "difficulty": "Hard", "slug": "minimum-window-substring"}, {"topic": "Sliding Window", "name": "Sliding Window Maximum", "difficulty": "Hard", "slug": "sliding-window-maximum"}, {"topic": "Sliding Window", "name": "Minimum Size Subarray Sum", "difficulty": "Medium", "slug": "minimum-size-subarray-sum"}, {"topic": "Sliding Window", "name": "Find All Anagrams in a String", "difficulty": "Medium", "slug": "find-all-anagrams-in-a-string"}, {"topic": "Stack", "name": "Valid Parentheses", "difficulty": "Easy", "slug": "valid-parentheses"}, {"topic": "Stack", "name": "Min Stack", "difficulty": "Medium", "slug": "min-stack"}, {"topic": "Stack", "name": "Evaluate Reverse Polish Notation", "difficulty": "Medium", "slug": "evaluate-reverse-polish-notation"}, {"topic": "Stack", "name": "Daily Temperatures", "difficulty": "Medium", "slug": "daily-temperatures"}, {"topic": "Stack", "name": "Next Greater Element I", "difficulty": "Easy", "slug": "next-greater-element-i"}, {"topic": "Stack", "name": "Largest Rectangle in Histogram", "difficulty": "Hard", "slug": "largest-rectangle-in-histogram"}, {"topic": "Stack", "name": "Car Fleet", "difficulty": "Medium", "slug": "car-fleet"}, {"topic": "Stack", "name": "Simplify Path", "difficulty": "Medium", "slug": "simplify-path"}, {"topic": "Binary Search", "name": "Binary Search", "difficulty": "Easy", "slug": "binary-search"}, {"topic": "Binary Search", "name": "Search Insert Position", "difficulty": "Easy", "slug": "search-insert-position"}, {"topic": "Binary Search", "name": "Search a 2D Matrix", "difficulty": "Medium", "slug": "search-a-2d-matrix"}, {"topic": "Binary Search", "name": "Find Minimum in Rotated Sorted Array", "difficulty": "Medium", "slug": "find-minimum-in-rotated-sorted-array"}, {"topic": "Binary Search", "name": "Search in Rotated Sorted Array", "difficulty": "Medium", "slug": "search-in-rotated-sorted-array"}, {"topic": "Binary Search", "name": "Find First and Last Position of Element in Sorted Array", "difficulty": "Medium", "slug": "find-first-and-last-position-of-element-in-sorted-array"}, {"topic": "Binary Search", "name": "Koko Eating Bananas", "difficulty": "Medium", "slug": "koko-eating-bananas"}, {"topic": "Binary Search", "name": "Median of Two Sorted Arrays", "difficulty": "Hard", "slug": "median-of-two-sorted-arrays"}, {"topic": "Linked Lists", "name": "Reverse Linked List", "difficulty": "Easy", "slug": "reverse-linked-list"}, {"topic": "Linked Lists", "name": "Merge Two Sorted Lists", "difficulty": "Easy", "slug": "merge-two-sorted-lists"}, {"topic": "Linked Lists", "name": "Linked List Cycle", "difficulty": "Easy", "slug": "linked-list-cycle"}, {"topic": "Linked Lists", "name": "Remove Nth Node From End of List", "difficulty": "Medium", "slug": "remove-nth-node-from-end-of-list"}, {"topic": "Linked Lists", "name": "Reorder List", "difficulty": "Medium", "slug": "reorder-list"}, {"topic": "Linked Lists", "name": "Add Two Numbers", "difficulty": "Medium", "slug": "add-two-numbers"}, {"topic": "Linked Lists", "name": "Copy List with Random Pointer", "difficulty": "Medium", "slug": "copy-list-with-random-pointer"}, {"topic": "Linked Lists", "name": "Merge K Sorted Lists", "difficulty": "Hard", "slug": "merge-k-sorted-lists"}, {"topic": "Trees", "name": "Invert Binary Tree", "difficulty": "Easy", "slug": "invert-binary-tree"}, {"topic": "Trees", "name": "Maximum Depth of Binary Tree", "difficulty": "Easy", "slug": "maximum-depth-of-binary-tree"}, {"topic": "Trees", "name": "Diameter of Binary Tree", "difficulty": "Easy", "slug": "diameter-of-binary-tree"}, {"topic": "Trees", "name": "Balanced Binary Tree", "difficulty": "Easy", "slug": "balanced-binary-tree"}, {"topic": "Trees", "name": "Same Tree", "difficulty": "Easy", "slug": "same-tree"}, {"topic": "Trees", "name": "Subtree of Another Tree", "difficulty": "Easy", "slug": "subtree-of-another-tree"}, {"topic": "Trees", "name": "Binary Tree Level Order Traversal", "difficulty": "Medium", "slug": "binary-tree-level-order-traversal"}, {"topic": "Trees", "name": "Validate Binary Search Tree", "difficulty": "Medium", "slug": "validate-binary-search-tree"}, {"topic": "Trees", "name": "Kth Smallest Element in a BST", "difficulty": "Medium", "slug": "kth-smallest-element-in-a-bst"}, {"topic": "Trees", "name": "Lowest Common Ancestor of a BST", "difficulty": "Medium", "slug": "lowest-common-ancestor-of-a-binary-search-tree"}, {"topic": "Trees", "name": "Binary Tree Right Side View", "difficulty": "Medium", "slug": "binary-tree-right-side-view"}, {"topic": "Trees", "name": "Construct Binary Tree from Preorder and Inorder Traversal", "difficulty": "Medium", "slug": "construct-binary-tree-from-preorder-and-inorder-traversal"}, {"topic": "Heap", "name": "Kth Largest Element in an Array", "difficulty": "Medium", "slug": "kth-largest-element-in-an-array"}, {"topic": "Heap", "name": "Find K Pairs with Smallest Sums", "difficulty": "Medium", "slug": "find-k-pairs-with-smallest-sums"}, {"topic": "Heap", "name": "K Closest Points to Origin", "difficulty": "Medium", "slug": "k-closest-points-to-origin"}, {"topic": "Heap", "name": "Task Scheduler", "difficulty": "Medium", "slug": "task-scheduler"}, {"topic": "Heap", "name": "Find Median from Data Stream", "difficulty": "Hard", "slug": "find-median-from-data-stream"}, {"topic": "Heap", "name": "Last Stone Weight", "difficulty": "Easy", "slug": "last-stone-weight"}, {"topic": "Graphs", "name": "Number of Islands", "difficulty": "Medium", "slug": "number-of-islands"}, {"topic": "Graphs", "name": "Clone Graph", "difficulty": "Medium", "slug": "clone-graph"}, {"topic": "Graphs", "name": "Max Area of Island", "difficulty": "Medium", "slug": "max-area-of-island"}, {"topic": "Graphs", "name": "Rotting Oranges", "difficulty": "Medium", "slug": "rotting-oranges"}, {"topic": "Graphs", "name": "Course Schedule", "difficulty": "Medium", "slug": "course-schedule"}, {"topic": "Graphs", "name": "Pacific Atlantic Water Flow", "difficulty": "Medium", "slug": "pacific-atlantic-water-flow"}, {"topic": "Graphs", "name": "Graph Valid Tree", "difficulty": "Medium", "slug": "graph-valid-tree"}, {"topic": "Graphs", "name": "Network Delay Time", "difficulty": "Medium", "slug": "network-delay-time"}, {"topic": "Backtracking", "name": "Subsets", "difficulty": "Medium", "slug": "subsets"}, {"topic": "Backtracking", "name": "Combination Sum", "difficulty": "Medium", "slug": "combination-sum"}, {"topic": "Backtracking", "name": "Permutations", "difficulty": "Medium", "slug": "permutations"}, {"topic": "Backtracking", "name": "Word Search", "difficulty": "Medium", "slug": "word-search"}, {"topic": "Backtracking", "name": "Palindrome Partitioning", "difficulty": "Medium", "slug": "palindrome-partitioning"}, {"topic": "Backtracking", "name": "N-Queens", "difficulty": "Hard", "slug": "n-queens"}, {"topic": "Dynamic Programming", "name": "Climbing Stairs", "difficulty": "Easy", "slug": "climbing-stairs"}, {"topic": "Dynamic Programming", "name": "Min Cost Climbing Stairs", "difficulty": "Easy", "slug": "min-cost-climbing-stairs"}, {"topic": "Dynamic Programming", "name": "House Robber", "difficulty": "Medium", "slug": "house-robber"}, {"topic": "Dynamic Programming", "name": "House Robber II", "difficulty": "Medium", "slug": "house-robber-ii"}, {"topic": "Dynamic Programming", "name": "Coin Change", "difficulty": "Medium", "slug": "coin-change"}, {"topic": "Dynamic Programming", "name": "Longest Increasing Subsequence", "difficulty": "Medium", "slug": "longest-increasing-subsequence"}, {"topic": "Dynamic Programming", "name": "Longest Common Subsequence", "difficulty": "Medium", "slug": "longest-common-subsequence"}, {"topic": "Dynamic Programming", "name": "Word Break", "difficulty": "Medium", "slug": "word-break"}, {"topic": "Dynamic Programming", "name": "Unique Paths", "difficulty": "Medium", "slug": "unique-paths"}, {"topic": "Dynamic Programming", "name": "Partition Equal Subset Sum", "difficulty": "Medium", "slug": "partition-equal-subset-sum"}, {"topic": "Greedy & Intervals", "name": "Maximum Subarray", "difficulty": "Medium", "slug": "maximum-subarray"}, {"topic": "Greedy & Intervals", "name": "Merge Intervals", "difficulty": "Medium", "slug": "merge-intervals"}, {"topic": "Greedy & Intervals", "name": "Insert Interval", "difficulty": "Medium", "slug": "insert-interval"}, {"topic": "Greedy & Intervals", "name": "Non-overlapping Intervals", "difficulty": "Medium", "slug": "non-overlapping-intervals"}, {"topic": "Greedy & Intervals", "name": "Jump Game", "difficulty": "Medium", "slug": "jump-game"}, {"topic": "Greedy & Intervals", "name": "Gas Station", "difficulty": "Medium", "slug": "gas-station"}, {"topic": "Greedy & Intervals", "name": "Jump Game II", "difficulty": "Medium", "slug": "jump-game-ii"}, {"topic": "Greedy & Intervals", "name": "Hand of Straights", "difficulty": "Medium", "slug": "hand-of-straights"}];
+const KEY='nomadcodes-progress-v1';
+let progress={};try{progress=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{progress={}}
+const $=id=>document.getElementById(id);
+const ROADMAP=[
+  ['arrays','Arrays & Hashing',52,7,'Arrays & Hashing'],['pointers','Two Pointers',44,18,'Two Pointers'],['stack','Stack',57,16,'Stack'],
+  ['binary','Binary Search',32,30,'Binary Search'],['sliding','Sliding Window',46,30,'Sliding Window'],['linked','Linked List',61,30,'Linked Lists'],
+  ['trees','Trees',45.5,42,'Trees'],['tries','Tries',33,53],['backtracking','Backtracking',57,53,'Backtracking'],
+  ['heap','Heap / Priority<br>Queue',41.5,62,'Heap'],['graphs','Graphs',57,65,'Graphs'],['dp1','1-D Dynamic<br>Programming',72,65,'Dynamic Programming'],
+  ['intervals','Intervals',18,74,'Greedy & Intervals'],['greedy','Greedy',33.5,78.5,'Greedy & Intervals'],['advanced','Advanced Graphs',47,76,'Graphs'],
+  ['dp2','2-D Dynamic<br>Programming',63,79,'Dynamic Programming'],['bits','Bit Manipulation',78,78],['math','Math & Geometry',73,90]
+].map(([id,label,x,y,source])=>({id,label,x,y,source}));
+const nodeById=Object.fromEntries(ROADMAP.map(node=>[node.id,node]));
+const LINKS=[
+  ['arrays','pointers'],['arrays','stack'],['pointers','binary'],['pointers','sliding'],['pointers','linked'],['binary','trees'],['linked','trees'],
+  ['trees','tries'],['trees','backtracking'],['trees','heap'],['backtracking','graphs'],['backtracking','dp1'],['heap','intervals'],['heap','greedy'],['heap','advanced'],
+  ['graphs','advanced'],['graphs','dp2'],['dp1','dp2'],['dp1','bits'],['dp2','math'],['bits','math']
+];
+function save(){localStorage.setItem(KEY,JSON.stringify(progress));renderStats();renderRoadmap();if(currentSource)renderProblems()}
+function count(topic){return QUESTIONS.filter(q=>q.topic===topic&&progress[q.slug]).length}
+function escapeHtml(value){return value.replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]))}
+function renderStats(){
+  const n=QUESTIONS.filter(q=>progress[q.slug]).length,total=QUESTIONS.length,p=Math.round(n/total*100);
+  $('solvedStat').textContent=`${n} / ${total}`;$('percentStat').textContent=p+'%';$('overallBar').style.width=p+'%';
+  ['Easy','Medium','Hard'].forEach(level=>{const questions=QUESTIONS.filter(q=>q.difficulty===level),solved=questions.filter(q=>progress[q.slug]).length;$(`${level.toLowerCase()}Stat`).textContent=`${solved}/${questions.length}`});
+  $('gaugeSolved').textContent=n;$('gaugeTotal').textContent=`/${total}`;$('progressGauge').setAttribute('aria-label',`${n} of ${total} problems solved, ${p}% complete`);
+  // 270° arc split by difficulty share; dim track + bright solved part per segment
+  const C=2*Math.PI*54,ARC=C*.75,GAP=6;let start=0,svg='';
+  [['Easy','#00b97f','#1d4f3e'],['Medium','#eea821','#5a4a22'],['Hard','#e43955','#5a2430']].forEach(([level,on,off])=>{
+    const qs=QUESTIONS.filter(q=>q.difficulty===level),len=Math.max(0,ARC*qs.length/total-GAP),done=len*qs.filter(q=>progress[q.slug]).length/(qs.length||1);
+    svg+=`<circle cx="72" cy="72" r="54" stroke="${off}" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-start}"/>`;
+    if(done)svg+=`<circle class="on" cx="72" cy="72" r="54" stroke="${on}" stroke-dasharray="${done} ${C}" stroke-dashoffset="${-start}"/>`;
+    start+=len+GAP;
+  });
+  $('gaugeSvg').innerHTML=svg;renderCalendar();
+}
+const dayKey=d=>d.toLocaleDateString('en-CA'); // local YYYY-MM-DD
+let calView=new Date();calView.setDate(1);
+function solvedDays(){return new Set(Object.values(progress).filter(v=>typeof v==='string'))}
+function streaks(days){
+  const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);
+  let cur=0;while(days.has(dayKey(d))){cur++;d.setDate(d.getDate()-1)}
+  let best=0,run=0,prev=0;[...days].sort().forEach(s=>{const t=Date.parse(s+'T00:00Z');run=t-prev===864e5?run+1:1;prev=t;best=Math.max(best,run)});
+  return {cur,best};
+}
+function renderCalendar(){
+  const days=solvedDays(),today=dayKey(new Date()),y=calView.getFullYear(),m=calView.getMonth(),{cur,best}=streaks(days);
+  $('calMonth').textContent=calView.toLocaleDateString('en-US',{month:'long',year:'numeric'});$('calDay').textContent=`Day ${new Date().getDate()}`;
+  let html='SMTWTFS'.split('').map(c=>`<span class="dow">${c}</span>`).join('')+'<span></span>'.repeat(new Date(y,m,1).getDay());
+  for(let i=1,n=new Date(y,m+1,0).getDate();i<=n;i++){const k=dayKey(new Date(y,m,i));html+=`<span class="day ${k===today?'today':days.has(k)?'done':k<today?'miss':''}" title="${k}${days.has(k)?' · solved':''}">${i}</span>`}
+  $('calGrid').innerHTML=html;$('curStreak').textContent=`${cur} day${cur===1?'':'s'}`;$('bestStreak').textContent=`${best} day${best===1?'':'s'}`;
+}
+function tickCountdown(){const now=new Date(),end=new Date(now);end.setHours(24,0,0,0);const s=Math.floor((end-now)/1000);$('calLeft').textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':')+' left';if(s>86398)renderCalendar()}
+$('calPrev').addEventListener('click',()=>{calView.setMonth(calView.getMonth()-1);renderCalendar()});
+$('calNext').addEventListener('click',()=>{calView.setMonth(calView.getMonth()+1);renderCalendar()});
+setInterval(tickCountdown,1000);tickCountdown();
+$('shuffle').addEventListener('click',()=>{const left=QUESTIONS.filter(q=>!progress[q.slug]);if(left.length)window.open(`https://leetcode.com/problems/${left[Math.floor(Math.random()*left.length)].slug}/`,'_blank','noopener')});
+$('resetProgress').addEventListener('click',()=>{if(confirm('Reset all solved problems and streaks? This cannot be undone.')){progress={};verified={};localStorage.setItem(VKEY,'{}');save()}});
+// LeetCode sync: server.py proxies LeetCode's public API, which only returns your ~20 most recent accepted solves.
+const VKEY='nomadcodes-verified-v1',UKEY='nomadcodes-lc-user';
+let verified={};try{verified=JSON.parse(localStorage.getItem(VKEY)||'{}')}catch{verified={}}
+async function syncLeetCode(){
+  const user=localStorage.getItem(UKEY);if(!user)return;$('lcUser').value=user;$('lcStatus').textContent='Checking LeetCode…';
+  try{
+    const res=await fetch(`/api/solved?u=${encodeURIComponent(user)}`),list=await res.json();
+    if(!res.ok)throw new Error(list.error||res.status);
+    const slugs=new Set(QUESTIONS.map(q=>q.slug));let added=0;
+    list.forEach(({titleSlug,timestamp})=>{if(!slugs.has(titleSlug))return;verified[titleSlug]=true;if(!progress[titleSlug]){progress[titleSlug]=dayKey(new Date(timestamp*1000));added++}});
+    localStorage.setItem(VKEY,JSON.stringify(verified));save();
+    $('lcStatus').textContent=`Synced ${user} · ${added} new solve${added===1?'':'s'} · ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`;
+  }catch(e){$('lcStatus').textContent=location.protocol==='file:'?'Run "python server.py" to enable LeetCode sync.':`Sync failed: ${e.message}`}
+}
+$('lcForm').addEventListener('submit',e=>{e.preventDefault();const u=$('lcUser').value.trim();if(!u)return;localStorage.setItem(UKEY,u);syncLeetCode()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncLeetCode()}); // re-check when you come back from LeetCode
+syncLeetCode();
+function point(node){return {x:node.x*11,y:node.y*8.6}}
+function pathBetween(a,b){const start=point(a),end=point(b),bend=Math.max(34,Math.abs(end.y-start.y)*.6);return `M ${start.x} ${start.y+22} C ${start.x} ${start.y+bend}, ${end.x} ${end.y-bend}, ${end.x} ${end.y-22}`}
+function renderRoadmap(){
+  const paths=LINKS.map(([from,to])=>`<path d="${pathBetween(nodeById[from],nodeById[to])}"/>`).join('');
+  const nodes=ROADMAP.map(node=>{const total=node.source?QUESTIONS.filter(q=>q.topic===node.source).length:0;const done=node.source?count(node.source):0;const pct=total?Math.round(done/total*100):0;const classes=`topic ${node.id==='arrays'?'active ':''}${pct===100&&total?'complete':''}`;return `<button class="${classes}" style="left:${node.x}%;top:${node.y}%" data-node="${node.id}" aria-label="Open ${node.label.replace(/<br>/g,' ')}"><strong>${node.label}</strong><span class="count">${done} of ${total}</span><div class="meter"><i style="width:${pct}%"></i></div></button>`}).join('');
+  $('roadmap').innerHTML=`<svg aria-hidden="true" viewBox="0 0 1100 860" preserveAspectRatio="none">${paths}</svg>${nodes}`;
+  document.querySelectorAll('.topic').forEach(button=>button.addEventListener('click',()=>openTopic(nodeById[button.dataset.node])));
+}
+let currentSource='';
+function openTopic(node){
+  currentSource=node.source||'';$('topicPanel').classList.remove('hidden');$('topicTitle').textContent=node.label.replace(/<br>/g,' ');
+  const total=currentSource?QUESTIONS.filter(q=>q.topic===currentSource).length:0;$('topicSummary').textContent=total?`${total} curated LeetCode questions`:'This roadmap topic is coming next.';
+  $('search').value='';$('difficulty').value='All';$('status').value='All';renderProblems();
+}
+function renderProblems(){
+  let q=currentSource?QUESTIONS.filter(x=>x.topic===currentSource):[],s=$('search').value.toLowerCase(),d=$('difficulty').value,st=$('status').value;
+  q=q.filter(x=>x.name.toLowerCase().includes(s)&&(d==='All'||x.difficulty===d)&&(st==='All'||(st==='Solved'?!!progress[x.slug]:!progress[x.slug])));
+  $('problemList').innerHTML=q.length?q.map(x=>`<div class="problem"><button class="check ${progress[x.slug]?'done':''}" data-slug="${x.slug}" aria-label="Mark ${escapeHtml(x.name)} as ${progress[x.slug]?'not solved':'solved'}">${progress[x.slug]?'✓':''}</button><div><div class="pname">${escapeHtml(x.name)}</div><div class="meta">LeetCode · ${escapeHtml(x.topic)}${verified[x.slug]?' · <span class="verified">✓ verified on LeetCode</span>':''}</div></div><span class="difficulty ${x.difficulty}">${x.difficulty}</span><a class="solve" href="https://leetcode.com/problems/${x.slug}/" target="_blank" rel="noopener noreferrer">Solve ↗</a></div>`).join(''):'<div class="empty">No problems match this topic yet.</div>';
+  document.querySelectorAll('.check').forEach(button=>button.addEventListener('click',()=>{const slug=button.dataset.slug;if(progress[slug])delete progress[slug];else progress[slug]=dayKey(new Date());save()}));
+}
+$('backBtn').addEventListener('click',()=>{$('topicPanel').classList.add('hidden');currentSource=''});
+['search','difficulty','status'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderProblems));
+const BASE_WIDTH=1100,BASE_HEIGHT=860,GRAPH_OFFSET_X=-140,MIN_SCALE=.55,MAX_SCALE=1.45,STEP=.1;
+const canvasViewport=$('canvasViewport'),canvasSpace=$('canvasSpace'),zoomLevel=$('zoomLevel');
+let graphScale=1,panState=null;
+function setGraphScale(nextScale,{reset=false}={}){
+  const oldScale=graphScale;graphScale=Math.min(MAX_SCALE,Math.max(MIN_SCALE,Math.round(nextScale*100)/100));
+  if(graphScale===oldScale&&!reset)return;
+  const focusX=canvasViewport.scrollLeft+canvasViewport.clientWidth/2,focusY=canvasViewport.scrollTop+canvasViewport.clientHeight/2;
+  canvasSpace.style.width=`${BASE_WIDTH*graphScale}px`;canvasSpace.style.height=`${BASE_HEIGHT*graphScale}px`;$('roadmap').style.transform=`translateX(${GRAPH_OFFSET_X}px) scale(${graphScale})`;zoomLevel.textContent=`${Math.round(graphScale*100)}%`;
+  if(reset){canvasViewport.scrollLeft=Math.max(0,(canvasSpace.offsetWidth-canvasViewport.clientWidth)/2);canvasViewport.scrollTop=Math.max(0,(canvasSpace.offsetHeight-canvasViewport.clientHeight)/2)}
+  else{canvasViewport.scrollLeft=Math.max(0,focusX*(graphScale/oldScale)-canvasViewport.clientWidth/2);canvasViewport.scrollTop=Math.max(0,focusY*(graphScale/oldScale)-canvasViewport.clientHeight/2)}
+}
+$('zoomIn').addEventListener('click',()=>setGraphScale(graphScale+STEP));
+$('zoomOut').addEventListener('click',()=>setGraphScale(graphScale-STEP));
+$('resetZoom').addEventListener('click',()=>setGraphScale(1,{reset:true}));
+canvasViewport.addEventListener('wheel',event=>{
+  if(!event.shiftKey){event.preventDefault();setGraphScale(graphScale+(event.deltaY<0?STEP:-STEP));return}
+  const horizontalDelta=event.deltaX||event.deltaY;
+  const nextLeft=Math.max(0,Math.min(canvasViewport.scrollLeft+horizontalDelta,canvasViewport.scrollWidth-canvasViewport.clientWidth));
+  if(nextLeft!==canvasViewport.scrollLeft){event.preventDefault();canvasViewport.scrollLeft=nextLeft}
+},{passive:false});
+canvasViewport.addEventListener('pointerdown',event=>{if(event.button!==0||event.target.closest('.topic,.canvas-controls,.topic-panel'))return;panState={x:event.clientX,y:event.clientY,left:canvasViewport.scrollLeft,top:canvasViewport.scrollTop};canvasViewport.classList.add('is-panning');canvasViewport.setPointerCapture(event.pointerId)});
+canvasViewport.addEventListener('pointermove',event=>{if(!panState)return;canvasViewport.scrollLeft=panState.left-(event.clientX-panState.x);canvasViewport.scrollTop=panState.top-(event.clientY-panState.y)});
+function endPan(event){if(!panState)return;panState=null;canvasViewport.classList.remove('is-panning');if(canvasViewport.hasPointerCapture(event.pointerId))canvasViewport.releasePointerCapture(event.pointerId)}
+canvasViewport.addEventListener('pointerup',endPan);canvasViewport.addEventListener('pointercancel',endPan);
+renderStats();renderRoadmap();
+</script></body></html>
