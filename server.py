@@ -51,7 +51,7 @@ def solved_response(query_string):
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", user):
         return 400, {"error": "invalid username"}
     try:
-        if SESSION and (not OWNER or user.lower() == OWNER):
+        if SESSION and user.lower() == OWNER:  # OWNER unset -> cookie never used, so it can't leak to other usernames
             return 200, all_solved()
         return 200, graphql(QUERY, {"u": user, "n": 20})["recentAcSubmissionList"] or []
     except PermissionError as e:
